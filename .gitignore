@@ -1,0 +1,8 @@
+!.gitignore
+!banco/
+!banco/**
+
+**/_pycache_/
+*.pyc
+*.pyo
+*.pyd

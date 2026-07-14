@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista Formulario -->
+    <record id="view_banco_multas_form" model="ir.ui.view">
+        <field name="name">banco.multas.form</field>
+        <field name="model">banco.multas</field>
+        <field name="arch" type="xml">
+            <form string="Multas Bancarias">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="fecha_de_plazo"/>
+                            <field name="fecha_de_fin_plazo"/>
+                            <field name="dias_permitidos"/>
+                        </group>
+
+                        <group>
+                            <field name="multa_inicial"/>
+                            <field name="incremento_multa"/>
+                            <field name="multa_total" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+
+                        <page string="Deudores">
+                            <field name="deudores_ids" widget="many2many_tags"/>
+                        </page>
+
+                        <page string="Relación One2many">
+                            <field name="campo_prueba">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="usuario"/>
+                                    <field name="estado"/>
+                                    <field name="prioridad"/>
+                                </list>
+                            </field>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Lista -->
+    <record id="view_banco_multas_list" model="ir.ui.view">
+        <field name="name">banco.multas.list</field>
+        <field name="model">banco.multas</field>
+        <field name="arch" type="xml">
+            <list string="Multas Bancarias">
+                <field name="name"/>
+                <field name="fecha_de_plazo"/>
+                <field name="fecha_de_fin_plazo"/>
+                <field name="dias_permitidos"/>
+                <field name="multa_inicial"/>
+                <field name="incremento_multa"/>
+                <field name="multa_total"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Acción -->
+    <record id="action_banco_multas" model="ir.actions.act_window">
+        <field name="name">Multas Bancarias</field>
+        <field name="res_model">banco.multas</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menú -->
+    <menuitem
+        id="menu_banco_multas"
+        name="Multas Bancarias"
+        parent="menu_banco_datos"
+        action="action_banco_multas"
+        sequence="20"/>
+</odoo>

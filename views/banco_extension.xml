@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_banco_datos_form_extension" model="ir.ui.view">
+        <field name="name">banco.datos.form.extension</field>
+        <field name="model">banco.datos</field>
+        <field name="inherit_id" ref="banco.view_bancos_datos_form"/>
+
+        <field name="arch" type="xml">
+
+            <!-- 1. Agregar después -->
+            <xpath expr="//field[@name='telefono']" position="after">
+                <field name="limite_credito"/>
+            </xpath>
+
+            <!-- 2. Agregar antes -->
+            <xpath expr="//field[@name='website']" position="before">
+                <field name="fecha_revision"/>
+            </xpath>
+
+            <!-- 3. Dentro del grupo -->
+            <xpath expr="//group" position="inside">
+                <field name="cliente_vip"/>
+            </xpath>
+
+            <!-- 4. Agregar una página -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Información Extra">
+                    <group>
+                        <field name="observaciones"/>
+                        <field name="color_cliente"/>
+                    </group>
+                </page>
+            </xpath>
+
+            <!-- 5. Botones en el header -->
+            <xpath expr="//header" position="inside">
+                <button name="accion_aprobar"
+                        type="object"
+                        string="Aprobar"
+                        class="btn-primary"/>
+
+                <button name="accion_reiniciar"
+                        type="object"
+                        string="Reiniciar"
+                        class="btn-secondary"/>
+            </xpath>
+
+        </field>
+
+    </record>
+
+</odoo>

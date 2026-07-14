@@ -1,0 +1,75 @@
+<odoo>
+    <record id='view_bancos_datos_form' model='ir.ui.view'>
+        <field name='name'>banco.datos.form</field>
+        <field name='model'>banco.datos</field>
+        <field name='arch' type='xml'>
+            <form string='Banco de datos'>
+            <header>
+                <field name='estado' widget='statusbar' statusbar_visible='deudor,no_deudor'/>
+                <button name='accion_marcar_como_deudor' type='object' string='Marcar como Deudor' 
+                class='btn-primary' invisible="estado == 'deudor'"/>
+                <button name='accion_marcar_como_no_deudor' type='object' string='Marcar como No Deudor'
+                class='btn-secondary' invisible="estado == 'no_deudor'"/>
+            </header>
+                <sheet>
+                    <group>
+                        <div class='oe_title'>
+                            <label for='name' class='oe_edit_only'/>
+                            <h1>
+                                <field name='name' placeholder='Nombre del Cliente'/>
+                            </h1>
+                        </div>
+                        <field name='usuario'/>
+                        <field name='correo'/>
+                        <field name='telefono'/>
+                        <field name='website'/>
+                        <field name='estado'/>
+                        <notebook>
+                            <page string= 'datos relevantes'>
+                                <group>
+                                    <field name= 'prioridad' widget= 'priority' invisible="estado == 'no_deudor'"/>
+                                    <field name='multas_relacionadas'/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id='view_bancos_datos_list' model='ir.ui.view'>
+        <field name='name'>banco.datos.list</field>
+        <field name='model'>banco.datos</field>
+        <field name='arch' type='xml'>
+            <list string='Banco de datos'>
+                <field name='name'/>
+                <field name='correo'/>
+                <field name='telefono'/>
+                <field name='website'/>
+                <field name='usuario'/>
+                <field name='estado'
+                        decoration-success="estado == 'no_deudor'"
+                        decoration-danger="estado == 'deudor'"
+                        widget='badge'/>
+                <field name= 'prioridad' widget= 'priority' readonly="1"/>
+                <field name= 'multas_relacionadas' />
+            </list>
+        </field>
+    </record>
+    <record id='action_banco_datos' model='ir.actions.act_window'>
+        <field name='name'>Banco de datos</field>
+        <field name='res_model'>banco.datos</field>
+        <field name='view_mode'>list,form</field>
+        <field name='help' type='html'>
+            <p class='o_view_nocontent_smiling_face'>
+                Crea tu primer banco de datos
+            </p>
+        </field>
+    </record>
+
+        <menuitem
+        id="menu_banco_datos"
+        name="Banco de Datos"
+        action="action_banco_datos"
+        sequence="10"/>
+</odoo>

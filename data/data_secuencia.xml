@@ -1,0 +1,9 @@
+<odoo>  
+    <record id='secuencia_banco_datos' model='ir.sequence'>
+        <field name='name'>Banco de datos</field>
+        <field name='code'>banco.datos</field>
+        <field name='prefix'>BD-</field>
+        <field name='padding'>4</field>
+        <field name='number_increment'>1</field>
+    </record>
+</odoo>
